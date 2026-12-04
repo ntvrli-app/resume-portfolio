@@ -1,0 +1,12 @@
+{
+  "name": "taahir-portfolio",
+  "compatibility_date": "2026-12-04",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Static assets only: there is no Worker script, API endpoint or runtime secret.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application",
+  },
+}
