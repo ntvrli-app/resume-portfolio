@@ -28,6 +28,7 @@ import './document.css';
 type Analysis = ReturnType<typeof analyzeDocument>;
 type Answer = ReturnType<typeof askDocument>;
 type Citation = Analysis['fields'][number]['evidence'][number];
+type FieldFilter = 'all' | Analysis['fields'][number]['status'];
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 
 async function readPdf(file: File): Promise<string> {
@@ -101,20 +102,36 @@ export default function DocumentLab() {
   const [highlight, setHighlight] = useState<Citation | null>(null);
   const [question, setQuestion] = useState('');
   const [answer, setAnswer] = useState<Answer | null>(null);
+  const [fieldFilter, setFieldFilter] = useState<FieldFilter>('all');
   const inputRef = useRef<HTMLInputElement>(null);
   const evidenceRef = useRef<HTMLDivElement>(null);
+  const resultsRef = useRef<HTMLHeadingElement>(null);
   const fileRequest = useRef(0);
   const stale = !!analysis && (source !== analyzedSource || filename !== analyzedFilename);
   const currentSample = documentSamples.find((sample) => sample.id === sampleId);
   const supported = analysis?.fields.filter((field) => field.status === 'supported').length ?? 0;
   const conflicts = analysis?.fields.filter((field) => field.status === 'conflict').length ?? 0;
   const missing = analysis?.fields.filter((field) => field.status === 'missing').length ?? 0;
+  const visibleFields =
+    analysis?.fields.filter((field) => fieldFilter === 'all' || field.status === fieldFilter) ?? [];
+  const isSelectedCitation = (citation: Citation) =>
+    !stale &&
+    highlight?.startOffset === citation.startOffset &&
+    highlight?.endOffset === citation.endOffset;
 
   useEffect(() => {
     if (sourceView !== 'evidence' || !highlight) return;
+    evidenceRef.current?.focus({ preventScroll: true });
     const line = evidenceRef.current?.querySelector(`[data-line="${highlight.startLine}"]`);
     line?.scrollIntoView({ behavior: 'auto', block: 'nearest' });
   }, [highlight, sourceView]);
+
+  useEffect(() => {
+    if (!analysis) return;
+    resultsRef.current?.focus({ preventScroll: true });
+    if (window.matchMedia('(max-width: 760px)').matches)
+      resultsRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' });
+  }, [analysis]);
 
   function chooseSample(id: string) {
     const sample = documentSamples.find((item) => item.id === id);
@@ -128,6 +145,8 @@ export default function DocumentLab() {
     setSourceView('edit');
     setHighlight(null);
     setAnswer(null);
+    setQuestion('');
+    setFieldFilter('all');
     setAnalysis(null);
   }
 
@@ -165,6 +184,8 @@ export default function DocumentLab() {
       setSampleId('');
       setAnalysis(null);
       setAnswer(null);
+      setQuestion('');
+      setFieldFilter('all');
       setHighlight(null);
       setSourceView('edit');
     } catch (cause) {
@@ -192,6 +213,7 @@ export default function DocumentLab() {
         setAnalyzedSource(text);
         setAnalyzedFilename(name);
         setHighlight(null);
+        setFieldFilter('all');
         setSourceView('evidence');
       } catch (cause) {
         setError(cause instanceof Error ? cause.message : 'The document could not be analyzed.');
@@ -203,7 +225,7 @@ export default function DocumentLab() {
   }
 
   function showCitation(citation: Citation) {
-    setHighlight(citation);
+    setHighlight({ ...citation });
     setSourceView('evidence');
   }
 
@@ -320,6 +342,28 @@ export default function DocumentLab() {
               </button>
             </div>
           </div>
+          {highlight && !stale && sourceView === 'evidence' && (
+            <div className="doc-citation-context">
+              <div>
+                <span className="doc-mono">
+                  SELECTED EVIDENCE /{' '}
+                  {highlight.startLine === highlight.endLine
+                    ? `LINE ${highlight.startLine}`
+                    : `LINES ${highlight.startLine}–${highlight.endLine}`}
+                </span>
+                <p>{highlight.quote}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  resultsRef.current?.focus({ preventScroll: true });
+                  resultsRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' });
+                }}
+              >
+                Back to fields <ArrowRight size={13} aria-hidden="true" />
+              </button>
+            </div>
+          )}
           {sourceView === 'edit' ? (
             <textarea
               className="doc-editor"
@@ -343,6 +387,9 @@ export default function DocumentLab() {
               tabIndex={0}
               role="region"
               aria-label="Document source with line numbers"
+              aria-description={
+                highlight && !stale ? `Selected evidence: ${highlight.quote}` : undefined
+              }
             >
               {source.split(/\r\n|\r|\n/).map((line, index) => (
                 <div
@@ -403,11 +450,16 @@ export default function DocumentLab() {
           </div>
         </div>
 
-        <div className={`doc-result-panel ${stale ? 'doc-results-stale' : ''}`}>
+        <div
+          className={`doc-result-panel ${stale ? 'doc-results-stale' : ''}`}
+          aria-busy={busy === 'analyzing'}
+        >
           <div className="doc-panel-heading">
             <div>
               <span className="doc-step">02</span>
-              <h2>Extracted evidence</h2>
+              <h2 ref={resultsRef} tabIndex={-1}>
+                Extracted evidence
+              </h2>
             </div>
             {analysis && (
               <button
@@ -432,6 +484,20 @@ export default function DocumentLab() {
                 Analyze a sample or open your own file. Extracted fields will appear here, each
                 linked to the text that supports it.
               </p>
+              <div className="doc-empty-preview" aria-hidden="true">
+                <div>
+                  <span>Total amount</span>
+                  <b>ZAR 13,800.00</b>
+                  <small>
+                    <Check size={11} /> Source attached
+                  </small>
+                </div>
+                <div>
+                  <span>Evidence</span>
+                  <code>14 · Total: ZAR 13,800.00</code>
+                </div>
+                <span>ILLUSTRATIVE OUTPUT · STUDIO SAMPLE</span>
+              </div>
               <div className="doc-empty-flow">
                 <span>Source</span>
                 <ChevronRight size={13} />
@@ -458,28 +524,70 @@ export default function DocumentLab() {
                   Rule-based
                 </span>
               </div>
-              <div className="doc-stats" aria-label="Field status counts">
+              <div className="doc-review-summary" role="status">
+                <span
+                  className={`doc-review-icon ${conflicts > 0 ? 'doc-review-needs-attention' : ''}`}
+                >
+                  {conflicts > 0 ? (
+                    <CircleAlert size={16} aria-hidden="true" />
+                  ) : (
+                    <FileSearch size={16} aria-hidden="true" />
+                  )}
+                </span>
                 <div>
+                  <strong>
+                    {stale
+                      ? 'Results need refreshing'
+                      : conflicts > 0
+                        ? 'Conflicting evidence needs a closer look.'
+                        : analysis.fields.length === 0
+                          ? 'No matching document schema.'
+                          : 'The source is ready to inspect.'}
+                  </strong>
+                  <p>
+                    {stale
+                      ? 'Analyze the updated source before using these results.'
+                      : `${supported} supported · ${missing} missing · ${conflicts} ${conflicts === 1 ? 'conflict' : 'conflicts'}. Select a status to focus your review.`}
+                  </p>
+                </div>
+              </div>
+              <div className="doc-stats" aria-label="Field status counts">
+                <button
+                  type="button"
+                  disabled={stale}
+                  aria-pressed={fieldFilter === 'supported'}
+                  onClick={() => setFieldFilter(fieldFilter === 'supported' ? 'all' : 'supported')}
+                >
                   <strong>{supported}</strong>
                   <span>
                     <i className="doc-dot-green" />
                     Supported
                   </span>
-                </div>
-                <div>
+                </button>
+                <button
+                  type="button"
+                  disabled={stale}
+                  aria-pressed={fieldFilter === 'missing'}
+                  onClick={() => setFieldFilter(fieldFilter === 'missing' ? 'all' : 'missing')}
+                >
                   <strong>{missing}</strong>
                   <span>
                     <i className="doc-dot-gray" />
                     Missing
                   </span>
-                </div>
-                <div>
+                </button>
+                <button
+                  type="button"
+                  disabled={stale}
+                  aria-pressed={fieldFilter === 'conflict'}
+                  onClick={() => setFieldFilter(fieldFilter === 'conflict' ? 'all' : 'conflict')}
+                >
                   <strong>{conflicts}</strong>
                   <span>
                     <i className="doc-dot-amber" />
                     Conflicts
                   </span>
-                </div>
+                </button>
               </div>
               {analysis.warnings.length > 0 && (
                 <div className="doc-warnings">
@@ -491,9 +599,24 @@ export default function DocumentLab() {
                   </div>
                 </div>
               )}
-              <div className="doc-fields" aria-live="polite">
-                {analysis.fields.map((field) => (
-                  <article className={`doc-field doc-field-${field.status}`} key={field.id}>
+              <div className="doc-fields-toolbar">
+                <span role="status">
+                  {fieldFilter === 'all'
+                    ? `ALL FIELDS / ${analysis.fields.length}`
+                    : `${fieldFilter === 'conflict' ? 'CONFLICTING' : fieldFilter.toUpperCase()} FIELDS / ${visibleFields.length}`}
+                </span>
+                {fieldFilter !== 'all' && (
+                  <button type="button" onClick={() => setFieldFilter('all')}>
+                    Show all fields <X size={12} aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+              <div className="doc-fields">
+                {visibleFields.map((field) => (
+                  <article
+                    className={`doc-field doc-field-${field.status} ${field.evidence.some(isSelectedCitation) ? 'doc-field-selected' : ''}`}
+                    key={field.id}
+                  >
                     <div className="doc-field-title">
                       <h3>{field.label}</h3>
                       <span>
@@ -524,6 +647,8 @@ export default function DocumentLab() {
                             disabled={stale}
                             key={index}
                             title={citation.quote}
+                            aria-label={`Inspect ${field.label} evidence at ${citation.startLine === citation.endLine ? 'line' : 'lines'} ${citation.startLine}${citation.startLine === citation.endLine ? '' : ` to ${citation.endLine}`}`}
+                            aria-pressed={isSelectedCitation(citation)}
                             onClick={() => showCitation(citation)}
                           >
                             <FileText size={11} aria-hidden="true" />
@@ -537,6 +662,18 @@ export default function DocumentLab() {
                     )}
                   </article>
                 ))}
+                {analysis.fields.length > 0 && visibleFields.length === 0 && (
+                  <div className="doc-filter-empty">
+                    <Check size={19} aria-hidden="true" />
+                    <p>
+                      No {fieldFilter === 'conflict' ? 'conflicting' : fieldFilter} fields in this
+                      document.
+                    </p>
+                    <button type="button" onClick={() => setFieldFilter('all')}>
+                      Return to all fields <ArrowRight size={13} aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
                 {analysis.fields.length === 0 && (
                   <p className="doc-no-fields">
                     No supported fields were identified. Try one of the invoice or lease samples to
@@ -600,6 +737,14 @@ export default function DocumentLab() {
                 {suggestion}
               </button>
             ))}
+            <button
+              type="button"
+              className="doc-abstention-prompt"
+              disabled={!analysis || stale || !!busy}
+              onClick={() => ask(undefined, 'What happens if payment is late?')}
+            >
+              <CircleAlert size={11} aria-hidden="true" /> Try an unsupported question
+            </button>
           </div>
           {answer && !stale && (
             <div
@@ -613,7 +758,13 @@ export default function DocumentLab() {
               {answer.citations.length > 0 && (
                 <div className="doc-citations">
                   {answer.citations.map((citation, index) => (
-                    <button type="button" key={index} onClick={() => showCitation(citation)}>
+                    <button
+                      type="button"
+                      key={index}
+                      title={citation.quote}
+                      aria-pressed={isSelectedCitation(citation)}
+                      onClick={() => showCitation(citation)}
+                    >
                       <FileText size={11} />
                       {citation.startLine === citation.endLine
                         ? `Line ${citation.startLine}`

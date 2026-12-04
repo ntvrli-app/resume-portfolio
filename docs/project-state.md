@@ -4,11 +4,11 @@ Date: 2026-12-04
 
 ## Outcome
 
-The initial integrated public engineering portfolio for Taahir Bhamjee is implemented and deployed: a professional website, an Agent Reliability Lab and a Document Intelligence Engine. Repository: `ntvrli-app/resume-portfolio`; source branch: `feat/engineering-portfolio`.
+The integrated public engineering portfolio for Taahir Bhamjee is implemented and deployed: a professional website, an Agent Reliability Lab and a Document Intelligence Engine. Repository: `ntvrli-app/resume-portfolio`; source branch: `feat/engineering-portfolio`.
 
 Preview: https://taahir-portfolio.taahirbhamjee.workers.dev
 
-Cloudflare Worker: `taahir-portfolio`. Static assets only; no runtime model API, database, document bucket, custom domain, or API secret. Deployment ID: `62997df73782424691da3da9798cd886`.
+Cloudflare Worker: `taahir-portfolio`. Static assets only; no runtime model API, database, document bucket, custom domain, or API secret. Deployment ID: `5536df6a9406481dbc578b464455b265`.
 
 ## Starting point and delivered scope
 
@@ -18,7 +18,9 @@ The public examples use synthetic data. Default demonstrations run locally witho
 
 ## Verification
 
-Formatting, TypeScript, 74 engine tests, production build and 10 desktop/mobile Chromium browser checks passed. Automated accessibility checks reported no violations in the covered states; layouts were inspected from screenshots. Source processing and PDF behavior were exercised in a real browser. The same ten browser checks also passed against the deployed URL. The public root returned HTTP 200 with the expected CSP and a body whose SHA-256 matches the local build. See [verification details](verification.md) and the [recorded fixture reports](evidence).
+The polish pass adds an interactive engineering explainer, project decision disclosures, clearer typography and contact action, accessible sticky navigation, direct hash/trailing-slash routing, baseline/guarded comparisons with retained reports, document status filters and citation return navigation, and a branded social sharing card.
+
+Formatting, TypeScript, 74 engine tests, production build and 20 desktop/mobile Chromium browser checks passed locally. Automated accessibility checks reported no violations in the covered states; layouts were inspected from screenshots. Source processing and PDF behavior were exercised in a real browser. The same twenty browser checks also passed against the deployed URL. The public root returned HTTP 200 with the expected CSP; the deployed HTML and social image SHA-256 hashes match the local build. See [verification details](verification.md) and the [recorded fixture reports](evidence).
 
 ## Remaining limits
 

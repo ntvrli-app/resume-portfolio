@@ -1,6 +1,6 @@
 # Verification record
 
-Verified on 4 December 2026. This record describes this repository's initial implementation, not production performance of a model or private commercial product.
+Verified on 4 December 2026. This record describes this repository's implementation and polish pass, not production performance of a model or private commercial product.
 
 ## Local checks
 
@@ -8,15 +8,15 @@ Verified on 4 December 2026. This record describes this repository's initial imp
 - `npm run typecheck`: passed.
 - `npm test`: 74 tests passed across the reliability and document engines.
 - `npm run build`: passed; PDF parsing and both labs are separate lazy-loaded bundles.
-- `npm run test:e2e`: 10 tests passed across desktop Chromium and an emulated iPhone viewport.
+- `npm run test:e2e`: 20 tests passed across desktop Chromium and an emulated iPhone viewport.
 - Automated axe WCAG 2 A/AA and WCAG 2.1 AA checks in the browser flows: zero detected violations. This is not a complete accessibility certification.
-- Production dependency audit: zero reported vulnerabilities at check time. Pattern scan found no matching credential/private-key strings in source, fixtures, scripts or documentation.
+- Production dependency audit at the initial build: zero reported vulnerabilities at check time. Pattern scan found no matching credential/private-key strings in source, fixtures, scripts or documentation.
 
-Browser checks exercise navigation, mobile overflow, guarded and baseline evaluation, visible failure inspection, report downloads, document editing, stale-answer blocking, conflicts, file errors, text and PDF ingestion, exact source highlighting, and an OCR explanation for PDFs without selectable text. Additional manual browser checks exercised CSV ingestion and questions. Desktop and mobile layouts were inspected from screenshots.
+Browser checks exercise navigation, mobile overflow, guarded and baseline evaluation, visible failure inspection, report downloads, document editing, stale-answer blocking, conflicts, file errors, text and PDF ingestion, exact source highlighting, and an OCR explanation for PDFs without selectable text. The additional polish checks cover direct hash and trailing-slash navigation, mobile menu dismissal and focus, keyboard-operated engineering controls and project disclosures, retained comparison reports, mobile detail containment, document status filters, repeated citation focus and sample resets. Desktop and mobile layouts, including expanded disclosures and comparison states, were inspected from screenshots. The homepage was also checked at 320px width.
 
 ## Deployed checks
 
-The same ten browser tests passed against https://taahir-portfolio.taahirbhamjee.workers.dev, including PDF workers, source citations, exports and mobile interaction. The deployed HTML SHA-256 matched `dist/index.html`, and HTTP responses included the configured CSP, MIME-sniffing protection and referrer policy. Static deployment ID: `62997df73782424691da3da9798cd886`.
+All twenty browser tests passed against https://taahir-portfolio.taahirbhamjee.workers.dev, including PDF workers, source citations, exports and mobile interaction. The deployed HTML SHA-256 matched `dist/index.html`, the social preview matched its source asset, and HTTP responses included the configured CSP, MIME-sniffing protection and referrer policy. Static deployment ID: `5536df6a9406481dbc578b464455b265`.
 
 The execution environment routes external traffic through an HTTPS inspection proxy. Live browser tests used that proxy with a temporary local configuration allowing its CA; the committed test configuration retains normal certificate verification. A separate curl request using the environment's trusted CA verified the HTTPS response. No production TLS or security configuration was relaxed.
 
