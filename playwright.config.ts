@@ -21,7 +21,7 @@ export default defineConfig({
   webServer: process.env.PLAYWRIGHT_BASE_URL
     ? undefined
     : {
-        command: 'npm run dev -- --host 127.0.0.1',
+        command: 'npm run dev:full',
         url: 'http://127.0.0.1:5173',
         reuseExistingServer: !process.env.CI,
       },

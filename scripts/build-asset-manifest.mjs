@@ -69,6 +69,7 @@ const mimeTypes = {
 const manifest = {};
 const assets = {};
 const config = {
+  run_worker_first: ['/api/*'],
   html_handling: 'auto-trailing-slash',
   not_found_handling: 'single-page-application',
 };

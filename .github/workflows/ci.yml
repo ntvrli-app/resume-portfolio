@@ -32,6 +32,8 @@ jobs:
         run: npm test
       - name: Build production assets
         run: npm run build
+      - name: Bundle Worker and check deployment config
+        run: npm run build:worker
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Check browser flows and accessibility

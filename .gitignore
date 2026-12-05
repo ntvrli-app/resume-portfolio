@@ -9,3 +9,6 @@ playwright-report/
 test-results/
 reports/
 *.log
+
+.wrangler/
+.worker-dist/

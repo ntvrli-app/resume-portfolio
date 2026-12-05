@@ -49,13 +49,13 @@ footer { position: absolute; left: 62px; right: 62px; bottom: 44px; border-top: 
 .inspect { font-family: Plex, monospace; font-size: 11px; color: #42613a; display: flex; align-items: center; gap: 12px; }
 .inspect svg { height: 17px; width: 17px; }
 </style></head><body><main>
-<header><div class="identity"><div class="wordmark">taahir<span>.</span></div><div class="name">Taahir Bhamjee</div></div><div class="role">AI &amp; PRODUCT ENGINEER</div></header>
+<header><div class="identity"><div class="wordmark">taahir<span>.</span></div><div class="name">Taahir Bhamjee</div></div><div class="role">SOFTWARE &amp; PRODUCT ENGINEER</div></header>
 <div class="eyebrow"><span class="dot"></span> ENGINEERING PORTFOLIO / OPEN SOURCE</div>
 <h1>Building systems<br><span>you can trust.</span></h1>
 <p class="support">Working experiments. Visible decisions. Evidence you can inspect.</p>
 <div class="mark"><div class="mark-core"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 39 11v12c0 10-8 17-15 20-7-3-15-10-15-20V11Z"/><path d="m16 24 6 6 11-12"/></svg></div></div>
 <div class="mark-label">BUILT TO BE<br>OPEN TO INSPECTION</div>
-<footer><div class="labs"><div class="lab"><span class="number">01</span>Agent Reliability Lab</div><div class="lab"><span class="number">02</span>Document Intelligence Engine</div></div><div class="inspect">EXPLORE THE WORK <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div></footer>
+<footer><div class="labs"><div class="lab"><span class="number">01</span>Conduct / System design</div><div class="lab"><span class="number">02</span>Three open-source labs</div></div><div class="inspect">EXPLORE THE WORK <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div></footer>
 </main></body></html>`);
   await page.evaluate(() => document.fonts.ready);
   if (

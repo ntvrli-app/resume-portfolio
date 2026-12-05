@@ -1,10 +1,11 @@
 # Scope and next steps
 
-This repository is an inspectable engineering portfolio and local demonstration suite. It is not presented as a production SaaS service or a general-purpose AI safety benchmark.
+This repository is an inspectable engineering portfolio and demonstration suite. It is not presented as a production SaaS service or a general-purpose AI safety benchmark.
 
 ## Current delivery scope
 
-- A responsive professional portfolio with source links and interactive project demonstrations.
+- A Conduct-first professional portfolio, case study, and source-linked skills evidence.
+- A real server-backed review workflow with isolated SQLite sessions, versioned submissions, demo capabilities, conflict checks and retry receipts.
 - A reproducible reliability lab with baseline and guarded fixture modes, traces and per-case grading.
 - A separately configured live-model evaluation path.
 - A local document engine that preserves field evidence, exposes conflicts and missing facts, and answers supported questions.

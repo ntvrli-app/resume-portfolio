@@ -2,7 +2,7 @@
 
 ## Scope
 
-The default application is a local-processing demonstration. The reliability suite uses synthetic fixtures, and document processing occurs in the visitor’s browser. The optional live evaluation path uses credentials supplied to the local process and can send synthetic prompts to a configured provider.
+The application contains local-processing demonstrations and a server-backed synthetic review lab. The reliability suite uses synthetic fixtures, and document processing occurs in the visitor’s browser. The optional live evaluation path uses credentials supplied to the local process and can send synthetic prompts to a configured provider.
 
 No security certification, complete prompt-injection protection or production tenant isolation is claimed.
 
@@ -20,3 +20,9 @@ If GitHub private vulnerability reporting is enabled for this repository, use it
 - If a credential is exposed, revoke or rotate it with the provider; deleting it from a later commit is insufficient.
 
 Use synthetic documents when demonstrating or reporting parser behavior. Treat unsupported or ambiguous output as requiring review.
+
+## Review API boundary
+
+Each demo receives a random session identifier and separate producer/reviewer capabilities. These are demo access controls, not verified identities: the visitor can deliberately switch roles. Capabilities stay out of URLs and logs; responses are not cached. Commands are validated on the server, require a same-origin request and current revision, and use idempotency receipts. All writes use fixed synthetic identifiers, with no free-text or file input. SQLite transactions preserve frozen submissions and their decisions.
+
+Sessions expire after two hours and schedule storage deletion. Per-session command limits and a shared session-allocation budget bound storage growth. These controls do not constitute general denial-of-service protection or a production authentication system. See the backend tests and [workflow documentation](docs/review-workflow.md).

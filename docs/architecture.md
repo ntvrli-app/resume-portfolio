@@ -2,19 +2,20 @@
 
 ## Purpose
 
-The website explains the work; the two embedded demonstrations make its behavior inspectable. The project favors a small, reproducible system whose claims can be checked from source.
+The website explains the work; the three embedded demonstrations make its behavior inspectable. The project favors a small, reproducible system whose claims can be checked from source.
 
 The implementation is a React and TypeScript application built with Vite. Domain logic lives independently of UI components so it can be exercised directly in tests and, for reliability evaluation, through a command-line entry point.
 
 ## Execution boundaries
 
-| Boundary             | Responsibility                                                     | Data handling                                   |
-| -------------------- | ------------------------------------------------------------------ | ----------------------------------------------- |
-| Portfolio UI         | Navigation, project explanations and interactive controls          | Displays project content and local results      |
-| Reliability core     | Scenarios, policy behavior, graders and execution traces           | Uses synthetic fixtures by default              |
-| Document core        | Classification, field extraction, citations and grounded questions | Operates on text supplied by the visitor        |
-| Document input layer | Reads supported files and extracts text where available            | Runs in the browser; no upload service required |
-| Evaluation CLI       | Reproducible reports and optional provider integration             | Credentials remain outside the browser bundle   |
+| Boundary             | Responsibility                                                     | Data handling                                    |
+| -------------------- | ------------------------------------------------------------------ | ------------------------------------------------ |
+| Portfolio UI         | Navigation, project explanations and interactive controls          | Displays project content and local results       |
+| Reliability core     | Scenarios, policy behavior, graders and execution traces           | Uses synthetic fixtures by default               |
+| Document core        | Classification, field extraction, citations and grounded questions | Operates on text supplied by the visitor         |
+| Document input layer | Reads supported files and extracts text where available            | Runs in the browser; no upload service required  |
+| Review API & SQLite  | Capability checks, frozen versions, decisions and receipts         | Fixed synthetic data, isolated two-hour sessions |
+| Evaluation CLI       | Reproducible reports and optional provider integration             | Credentials remain outside the browser bundle    |
 
 ## Reliability pipeline
 
@@ -34,17 +35,23 @@ Citations retain exact raw source quotes. Line numbers are 1-based and inclusive
 
 ## Deliberate choices
 
-| Choice                      | Benefit                                                                   | Cost or limitation                                                  |
-| --------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Browser-local demos         | No account setup, server-side document store or API charge for a reviewer | Browser memory and text-extraction limits apply                     |
-| TypeScript domain modules   | Shared types and direct unit tests                                        | Runtime input still requires validation                             |
-| Deterministic fixture suite | Reproducible failure and recovery examples                                | Does not establish model quality or production safety               |
-| Source-backed extraction    | Reviewable values and explicit gaps                                       | Layout variation and unfamiliar labels can reduce recall            |
-| Separate live CLI           | Credentials stay out of a public website                                  | A reviewer must configure a provider to measure real model behavior |
-| Static frontend             | Simple hosting and a small operational surface                            | No accounts, durable shared history or multi-user workflow          |
+| Choice                                  | Benefit                                                                   | Cost or limitation                                                          |
+| --------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Browser-local document/reliability labs | No account setup, server-side document store or API charge for a reviewer | Browser memory and text-extraction limits apply                             |
+| TypeScript domain modules               | Shared types and direct unit tests                                        | Runtime input still requires validation                                     |
+| Deterministic fixture suite             | Reproducible failure and recovery examples                                | Does not establish model quality or production safety                       |
+| Source-backed extraction                | Reviewable values and explicit gaps                                       | Layout variation and unfamiliar labels can reduce recall                    |
+| Separate live CLI                       | Credentials stay out of a public website                                  | A reviewer must configure a provider to measure real model behavior         |
+| SQLite per review session               | Atomic changes and separate data per demonstration                        | No real identities, cross-session collaboration, or production tenant claim |
+
+## Server-backed review workflow
+
+The review lab is an independently implemented public example. It demonstrates UI → HTTP API → server validation → SQLite transaction → receipt and visible history. It does not contain Conduct source. See [the API, schema, invariants and limits](review-workflow.md).
+
+The document and reliability engines remain browser-local. Only `/api/*` runs through the Worker; other requests use Cloudflare static assets. Code splitting keeps the three workspaces separate.
 
 ## Extension points
 
-A production system could add authenticated jobs, encrypted document storage, queues, tenant boundaries, provider budgets, retention controls and human review. Those features require a concrete use case and threat model. Their absence here is a scope boundary, not an implemented service hidden behind a demo.
+A production system could add real authenticated identities, encrypted document storage, queues, production tenant boundaries and provider budgets. Those features require a concrete use case and threat model. Their absence here is a scope boundary, not an implemented service hidden behind a demo.
 
 See [the roadmap](roadmap.md) for the next useful steps and [the evaluation protocol](evaluation.md) for what the current evidence can establish.

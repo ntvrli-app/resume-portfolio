@@ -28,6 +28,9 @@ import {
 } from 'lucide-react';
 const ReliabilityLab = lazy(() => import('./components/ReliabilityLab'));
 const DocumentLab = lazy(() => import('./components/DocumentLab'));
+const ConductCaseStudy = lazy(() => import('./components/ConductCaseStudy'));
+const EngineeringEvidence = lazy(() => import('./components/EngineeringEvidence'));
+const ReviewLab = lazy(() => import('./components/ReviewLab'));
 const repo = 'https://github.com/ntvrli-app/resume-portfolio';
 const sourceUrl = `${repo}/tree/feat/engineering-portfolio`;
 function Link({
@@ -101,7 +104,7 @@ function SystemVisual() {
           </span>
           <div>
             <small>INPUT</small>
-            <strong>Agent proposal</strong>
+            <strong>Proposed change</strong>
           </div>
         </div>
         <div className="node node-core" aria-live="polite" aria-atomic="true">
@@ -159,7 +162,7 @@ function Home() {
         <div className="hero-copy">
           <div className="eyebrow">
             <span className="status-dot" /> TAAHIR BHAMJEE{' '}
-            <span className="eyebrow-divider">/</span> AI & PRODUCT ENGINEER
+            <span className="eyebrow-divider">/</span> SOFTWARE & PRODUCT ENGINEER
           </div>
           <h1>
             Building systems
@@ -167,8 +170,8 @@ function Home() {
             you can <em>trust.</em>
           </h1>
           <p className="hero-description">
-            I build AI tools and product experiences that make complex work clearer—with evidence
-            you can inspect and decisions you can understand.
+            I turn complex workflows into software people can use—from the interface to the data,
+            permissions, and systems behind it. Creator of Conduct. Founder of NTVRLI.
           </p>
           <div className="hero-actions">
             <Link to="/#work" className="button button-dark">
@@ -203,11 +206,88 @@ function Home() {
             <h2>Less telling. More showing.</h2>
           </div>
           <p>
-            Two working labs. Real decisions.
+            A complete system. Three working labs.
             <br />
             Every result has a trail you can follow.
           </p>
         </div>
+        <article className="conduct-feature">
+          <div className="conduct-feature-copy">
+            <span className="eyebrow">FLAGSHIP / BUSINESS OPERATING SYSTEM</span>
+            <h3>Conduct</h3>
+            <p className="conduct-feature-lead">
+              From a shared objective to work you can stand behind.
+            </p>
+            <p>
+              I designed and built the software that connects projects, people, evidence,
+              independent review, and follow-through. A system where the next action depends on the
+              right context and authority.
+            </p>
+            <div className="tags">
+              <span>Full-stack ownership</span>
+              <span>Workflow design</span>
+              <span>Data & permissions</span>
+              <span>Applied AI</span>
+            </div>
+            <Link to="/conduct" className="button button-dark">
+              Explore the case study <ArrowRight size={17} />
+            </Link>
+            <span className="conduct-feature-caption">
+              Sole software developer · Development & validation
+            </span>
+          </div>
+          <div
+            className="conduct-feature-diagram"
+            aria-label="Conduct connects purpose, delivery and assurance"
+          >
+            <div className="conduct-diagram-title">
+              <span className="status-dot" /> CONNECTED BY DESIGN <Layers3 size={17} />
+            </div>
+            <div className="conduct-diagram-stage">
+              <span>01 / DIRECTION</span>
+              <strong>Know what good looks like.</strong>
+              <p>Purpose · scope · acceptance criteria</p>
+            </div>
+            <div className="conduct-diagram-stage">
+              <span>02 / DELIVERY</span>
+              <strong>Make the work traceable.</strong>
+              <p>People · outputs · versioned evidence</p>
+            </div>
+            <div className="conduct-diagram-stage">
+              <span>03 / ASSURANCE</span>
+              <strong>Close the loop.</strong>
+              <p>Independent review · closure · follow-up</p>
+            </div>
+            <div className="conduct-diagram-base">
+              <ShieldCheck size={16} /> Scoped authority across the workflow
+            </div>
+          </div>
+        </article>
+        <div className="labs-heading">
+          <span className="eyebrow">OPEN-SOURCE / TRY THE IMPLEMENTATION</span>
+          <p>Explore a complete workflow, then inspect the focused engines.</p>
+        </div>
+        <article className="review-feature">
+          <div className="review-feature-icon" aria-hidden="true">
+            <Layers3 size={29} />
+          </div>
+          <div>
+            <span className="eyebrow">01 / SYSTEMS & DATA</span>
+            <h3>Review Workflow Lab</h3>
+            <p>
+              Submit a version. Ask for changes. Review the correction. Every step runs through a
+              real API and an isolated SQLite database.
+            </p>
+            <div className="tags">
+              <span>Server-enforced rules</span>
+              <span>Version history</span>
+              <span>Retry & conflict handling</span>
+            </div>
+          </div>
+          <Link to="/labs/review" className="button button-dark">
+            Try the workflow <ArrowRight size={17} />
+          </Link>
+        </article>
         <div className="project-grid">
           <article className="project-entry">
             <Link to="/labs/reliability" className="project-card reliability-card">
@@ -407,21 +487,24 @@ function Home() {
         <div className="work-note">
           <ShieldCheck size={17} />
           <p>
-            Try both labs without an account. Public demos use local rules and synthetic fixtures;
-            live model evaluation is an optional CLI workflow.
+            All three labs use synthetic examples and need no account. The review lab stores a
+            temporary demo session. Documents stay on your device; live model evaluation is
+            CLI-only.
           </p>
         </div>
         <div className="review-path">
           <div>
             <BookOpen size={20} />
             <div>
-              <strong>Want to go a level deeper?</strong>
-              <p>A short route through the decisions, source and reproducible checks.</p>
+              <strong>This portfolio is part of the work.</strong>
+              <p>
+                Trace each capability to a working feature, source code, or a reproducible check.
+              </p>
             </div>
           </div>
-          <a href={`${sourceUrl}/docs/interview-walkthrough.md`} target="_blank" rel="noreferrer">
-            Read the 5-minute walkthrough <ArrowUpRight size={16} />
-          </a>
+          <Link to="/engineering">
+            Explore the engineering evidence <ArrowRight size={16} />
+          </Link>
         </div>
       </section>
       <section tabIndex={-1} id="approach" className="approach-section">
@@ -429,13 +512,13 @@ function Home() {
           <div className="approach-intro">
             <span className="eyebrow">02 / ENGINEERING APPROACH</span>
             <h2>
-              A good answer is
+              Good software is
               <br />
-              only the beginning.
+              more than a screen.
             </h2>
             <p>
-              Useful AI needs a system around it: clear boundaries, useful evidence, and a way to
-              understand what went wrong.
+              Start with the problem. Make the rules explicit. Connect the interface, data, and
+              behaviour—and check that the complete experience works.
             </p>
             <a
               href={`${repo}/tree/feat/engineering-portfolio/docs`}
@@ -490,17 +573,17 @@ function Home() {
             Engineering-led.
           </h2>
           <p>
-            I’m Taahir, an independent developer and founder of{' '}
+            I’m Taahir, the sole software creator of Conduct, co-founder of Onwid, and founder of{' '}
             <a href="https://ntvrli.com" target="_blank" rel="noreferrer">
               NTVRLI
             </a>
-            . My work spans business software, document workflows, and carefully crafted web
-            experiences.
+            . My work spans business systems, applied AI, document workflows, and carefully crafted
+            web experiences.
           </p>
           <p>
-            I’m interested in the space between AI capability and everyday usefulness: making
-            systems easier to understand, evaluate, and trust. These open-source labs make that
-            approach inspectable.
+            I work across product definition, interaction design, implementation, and verification.
+            Conduct shows the depth of that work; this public repository makes the engineering
+            approach available to explore and reproduce.
           </p>
           <div className="skill-row">
             <span>TypeScript</span>
@@ -631,8 +714,14 @@ export default function App() {
         : path === '/labs/documents'
           ? 'Document Intelligence Engine — Taahir Bhamjee'
           : path === '/'
-            ? 'Taahir Bhamjee — AI & Product Engineer'
-            : 'Page not found — Taahir Bhamjee';
+            ? 'Taahir Bhamjee — Software & Product Engineer'
+            : path === '/conduct'
+              ? 'Conduct case study — Taahir Bhamjee'
+              : path === '/engineering'
+                ? 'Engineering evidence — Taahir Bhamjee'
+                : path === '/labs/review'
+                  ? 'Review Workflow Lab — Taahir Bhamjee'
+                  : 'Page not found — Taahir Bhamjee';
   }, [path]);
   const isLab = path.startsWith('/labs/');
   return (
@@ -653,19 +742,26 @@ export default function App() {
           >
             <Link
               to="/#work"
-              aria-current={isLab || activeSection === 'work' ? 'location' : undefined}
+              aria-current={
+                isLab || path === '/conduct' || (path === '/' && activeSection === 'work')
+                  ? 'location'
+                  : undefined
+              }
             >
               The work
             </Link>
+            <Link to="/engineering" aria-current={path === '/engineering' ? 'page' : undefined}>
+              Evidence
+            </Link>
             <Link
               to="/#approach"
-              aria-current={!isLab && activeSection === 'approach' ? 'location' : undefined}
+              aria-current={path === '/' && activeSection === 'approach' ? 'location' : undefined}
             >
               Approach
             </Link>
             <Link
               to="/#about"
-              aria-current={!isLab && activeSection === 'about' ? 'location' : undefined}
+              aria-current={path === '/' && activeSection === 'about' ? 'location' : undefined}
             >
               About me
             </Link>
@@ -688,6 +784,24 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         {path === '/' ? (
           <Home />
+        ) : path === '/conduct' || path === '/engineering' || path === '/labs/review' ? (
+          <Suspense
+            fallback={
+              <div className="loading-panel" role="status">
+                Loading workspace…
+              </div>
+            }
+          >
+            {path === '/conduct' ? (
+              <ConductCaseStudy />
+            ) : path === '/engineering' ? (
+              <EngineeringEvidence />
+            ) : (
+              <div className="lab-page section-shell">
+                <ReviewLab />
+              </div>
+            )}
+          </Suspense>
         ) : path === '/labs/reliability' || path === '/labs/documents' ? (
           <div className="lab-page section-shell">
             <div className="lab-breadcrumb">
